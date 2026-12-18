@@ -24,7 +24,8 @@ html,body{margin:0;height:100%;background:#00A988;font-family:system-ui,-apple-s
   var p = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ""));
   var tipo = p.charAt(0), cod = p.slice(1).replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40);
   var src = APP;
-  if ((tipo === "v" || tipo === "i" || tipo === "c") && cod) src += "?" + tipo + "=" + encodeURIComponent(cod);
+  var par = { v: "v", i: "i", c: "k" }[tipo];   // no Google a conta usa ?k= (o ?c= é reservado)
+  if (par && cod) src += "?" + par + "=" + encodeURIComponent(cod);
   if (location.pathname !== "/" && src === APP) history.replaceState(null, "", "/");
   var f = document.createElement("iframe");
   f.id = "app"; f.title = "Indique e ganhe"; f.src = src;
