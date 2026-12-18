@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00A988">
+<title>Indique e ganhe · Cartão de TODOS Três Lagoas</title>
+<meta name="description" content="Indique amigos para o Cartão de TODOS Três Lagoas e ganhe cashback a cada venda fechada.">
+<meta property="og:title" content="Indique e ganhe · Cartão de TODOS Três Lagoas">
+<meta property="og:description" content="Indique amigos e ganhe cashback a cada venda fechada.">
+<meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer">
+<style>
+html,body{margin:0;height:100%;background:#00A988;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;text-align:center;padding:24px}
+</style>
+</head><body>
+<div id="msg">Carregando...</div>
+<script>
+(function () {
+  // Endereço da página no Google (conta cdt3l.automacoes). Troque aqui se reimplantar com outro endereço.
+  var APP = "https://script.google.com/macros/s/AKfycbxtuzuDZoR5Jvb2JwWqpaD_klog6Cz0wkTWnUb6LppCBCFBgBF-9R-k5whTDdXaEVMR/exec";
+  // /vCODIGO = link da vendedora · /iCODIGO = link que o cliente compartilha · /cCODIGO = conta do cliente
+  var p = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ""));
+  var tipo = p.charAt(0), cod = p.slice(1).replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40);
+  var src = APP;
+  if ((tipo === "v" || tipo === "i" || tipo === "c") && cod) src += "?" + tipo + "=" + encodeURIComponent(cod);
+  if (location.pathname !== "/" && src === APP) history.replaceState(null, "", "/");
+  var f = document.createElement("iframe");
+  f.id = "app"; f.title = "Indique e ganhe"; f.src = src;
+  f.setAttribute("allow", "clipboard-write");
+  f.addEventListener("load", function () { var m = document.getElementById("msg"); if (m) m.remove(); });
+  document.body.appendChild(f);
+})();
+</script>
+</body></html>
